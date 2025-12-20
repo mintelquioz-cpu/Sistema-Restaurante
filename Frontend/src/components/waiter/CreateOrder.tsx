@@ -154,10 +154,10 @@ export function CreateOrder({ tableNumber, waiter, onCreateOrder, onCancel }: Cr
       const result = await response.json();
 
       if (result.success) {
-        alert('¡Pedido enviado! ID: ' + result.id);
+        alert('¡Pedido enviado! ID: ' + result.id_pedido);
         // Actualizamos vista local...
         const newOrder: Order = {
-            id: result.id.toString(),
+            id: result.id_pedido.toString(),
             tableNumber,
             items: selectedItems,
             status: 'pendiente',
